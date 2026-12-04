@@ -14,26 +14,16 @@ const submitButton = document.querySelector("#submit-button");
 const reloadButton = document.querySelector("#reload-button");
 const statusFilter = document.querySelector("#status-filter");
 const taskList = document.querySelector("#task-list");
+
 const PROJECT_ID = 1;
 
 function describeError(error) {
   if (error instanceof ApiError) {
-    const mainMessage = `Serwer odrzucił żądanie (${error.status}): ${error.message}`;
-
-    if (error.errors && error.errors.length > 0) {
-      const details = error.errors
-        .map((item) => `${item.field}: ${item.message}`)
-        .join("\n");
-
-      return `${mainMessage}\n${details}`;
-    }
-
-    return mainMessage;
+    const fields = error.errors.map((item) => `${item.field}: ${item.message}`);
+    return [`Serwer odrzucił żądanie (${error.status}): ${error.message}`, ...fields].join("\n");
   }
-
   return "Brak połączenia z API. Sprawdź, czy serwer działa.";
 }
-
 
 async function loadTasks() {
   showListLoading();
